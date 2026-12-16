@@ -14,6 +14,7 @@ import { toolCategories, toolLinks } from "components/tool-links"
 import "./reset.css"
 
 const googleAnalyticsId = "G-2M289CH9TQ"
+const adsenseClientId = "ca-pub-6542845006087970"
 const isProduction = process.env.NODE_ENV === "production"
 
 export const metadata: Metadata = {
@@ -88,6 +89,13 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           type="application/ld+json"
         />
+        {isProduction && (
+          <script
+            async
+            crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+          />
+        )}
       </head>
       <body>
         {isProduction && (
@@ -141,7 +149,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
               <h2>データの取り扱い</h2>
               <p>
                 入力した文字列はブラウザ内で処理し、サーバーへ送信・保存しない。テーマ設定のみブラウザに保存する。アクセス解析にGoogle
-                Analyticsを利用。
+                Analytics、広告配信にGoogle AdSenseを利用。
               </p>
               <p>
                 <Link href="/glossary/">用語集</Link>

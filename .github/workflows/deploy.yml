@@ -34,7 +34,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build application
-        run: pnpm build
+        run: NEXT_PUBLIC_SITE_UPDATED_AT=$(git log -1 --format=%cI) pnpm build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

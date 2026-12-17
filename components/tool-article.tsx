@@ -3,6 +3,7 @@ import Link from "next/link"
 import { categoryLabel, toolLinks } from "components/tool-links"
 import { Icon } from "components/icons"
 import { absoluteUrl, siteName, siteUrl } from "components/seo"
+import { terms } from "components/glossary"
 
 type SeoText = {
   questions: {
@@ -1040,6 +1041,7 @@ export const ToolArticle: FC<{ children: ReactNode; href: string }> = ({
     .map((relatedHref) => toolLinks.find((item) => item.href === relatedHref))
     .filter((item): item is (typeof toolLinks)[number] => Boolean(item))
   const seoText = seoTextByHref[tool.href]
+  const relatedTerms = terms.filter((item) => item.tool === tool.href)
 
   const structuredData = [
     {
@@ -1213,6 +1215,18 @@ export const ToolArticle: FC<{ children: ReactNode; href: string }> = ({
               </section>
             ))}
           </div>
+        </section>
+      )}
+      {relatedTerms.length > 0 && (
+        <section className="articleSection">
+          <h2>関連用語</h2>
+          <ul>
+            {relatedTerms.map((item) => (
+              <li key={item.id}>
+                <Link href={`/glossary/${item.id}/`}>{item.term}</Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       {relatedTools.length > 0 && (

@@ -4,6 +4,7 @@ import {
   FC,
   Fragment,
   ReactNode,
+  Ref,
   useEffect,
   useId,
   useMemo,
@@ -238,6 +239,7 @@ export const TextArea: FC<{
   sample?: string
   hint?: string
   error?: string
+  inputRef?: Ref<HTMLTextAreaElement>
 }> = ({
   label,
   value,
@@ -247,6 +249,7 @@ export const TextArea: FC<{
   sample,
   hint,
   error,
+  inputRef,
 }) => {
   const id = useId()
   const message = error || hint
@@ -282,6 +285,7 @@ export const TextArea: FC<{
         id={id}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
+        ref={inputRef}
         rows={rows}
         spellCheck={false}
         value={value}
@@ -368,7 +372,7 @@ export function Segmented<T extends string>({
   )
 }
 
-const Checkbox: FC<{
+export const Checkbox: FC<{
   label: string
   checked: boolean
   onChange: (checked: boolean) => void

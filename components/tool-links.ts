@@ -146,6 +146,35 @@ export const toolLinks = [
     ],
   },
   {
+    href: "/textlint/",
+    category: "text" as ToolCategoryId,
+    title: "文章校正（textlint）",
+    description:
+      "日本語の文章をtextlintで校正。ら抜き言葉、二重否定、助詞の重複、冗長表現、文体の混在などを検出し、一部は自動修正。Markdownにも対応。",
+    introduction:
+      "日本語の読みにくい表現や誤用を見つける校正ツール。技術文書、README、ブログ記事、メールの公開・送信前チェックに使える。",
+    usage: [
+      "校正する文章を入力し、テキストかMarkdownかを選ぶ。",
+      "必要に応じて文体を指定し、不要なルールを外す。",
+      "指摘の位置を押して該当箇所を確認し、文章を直す。",
+      "自動修正できる指摘は「修正」または「入力に反映」で適用する。",
+    ],
+    mechanism: [
+      "校正エンジンtextlintと、技術文書向けルール集textlint-rule-preset-ja-technical-writingを使用。",
+      "kuromojinで文章を形態素解析し、品詞の並びから助詞の重複やら抜き言葉を検出。",
+      "Markdownでは構文を解析し、コードブロックなど本文以外を校正対象から外す。",
+      "校正はブラウザ内のWeb Workerで実行し、文章をサーバーへ送信しない。",
+    ],
+    shell: [
+      {
+        label: "同じルールでファイルを校正",
+        environment: "Node.js",
+        command:
+          "npx -y -p textlint -p textlint-rule-preset-ja-technical-writing textlint --preset ja-technical-writing input.md",
+      },
+    ],
+  },
+  {
     href: "/invisible-character-viewer/",
     category: "unicode" as ToolCategoryId,
     title: "不可視文字ビューア",

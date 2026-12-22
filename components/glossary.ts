@@ -34,6 +34,14 @@ export const terms: Term[] = [
     tool: "/text-normalize/",
   },
   {
+    id: "textlint",
+    term: "textlint",
+    category: "text",
+    description:
+      "自然言語の文章を対象とした校正ツール。誤用、表記ゆれ、読みにくい表現をルールに基づいて検出する。ルールは追加・除外でき、一部は自動修正に対応する。",
+    tool: "/textlint/",
+  },
+  {
     id: "line-ending",
     term: "改行コード（LF / CRLF / CR）",
     category: "text",

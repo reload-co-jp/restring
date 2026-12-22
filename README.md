@@ -30,6 +30,10 @@ https://restring.reload.co.jp
   - Collapse Spaces
   - Unicode NFC正規化
   - 改行コード統一
+- `/textlint/` 文章校正
+  - textlintの技術文書向けルールで日本語を校正
+  - テキスト、Markdown対応
+  - 文体の指定、ルールの選択、自動修正
 - `/invisible-character-viewer/` 不可視文字ビューア
   - Space、Tab、CR、LF、NBSP、Zero Width Spaceを可視化
 - `/line-ending-converter/` 改行コード変換

@@ -1712,6 +1712,41 @@ input::placeholder {
   color: inherit;
 }
 
+.ruleDetails summary {
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.8125rem;
+}
+
+.ruleDetails .checkGroup {
+  margin-top: 0.5rem;
+}
+
+.issuePosition {
+  white-space: nowrap;
+}
+
+.issueExcerpt {
+  min-width: 10rem;
+  overflow-wrap: anywhere;
+}
+
+.issueExcerpt mark {
+  background: var(--warn-bg);
+  border-bottom: 2px solid var(--warn-fg);
+  color: inherit;
+}
+
+.issueMessage {
+  min-width: 14rem;
+}
+
+.issueMessage p {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
 .errorLocation {
   display: grid;
   gap: 0.375rem;

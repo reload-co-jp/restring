@@ -113,6 +113,7 @@ const relatedToolHrefs: Record<string, string[]> = {
   "/regex-tester/": ["/text-compare/", "/case-converter/", "/text-normalize/"],
   "/markdown-editor/": ["/tex-helper/", "/html-escape/", "/text-compare/"],
   "/tex-helper/": ["/markdown-editor/", "/html-escape/", "/text-compare/"],
+  "/textlint/": ["/text-normalize/", "/character-count/", "/markdown-editor/"],
   "/width-converter/": [
     "/text-normalize/",
     "/case-converter/",
@@ -553,6 +554,34 @@ const seoTextByHref: Record<string, SeoText> = {
         question: "置換結果も見られる？",
         answer:
           "同じ正規表現パターンでreplaceを実行し、置換後の文字列を確認できる。",
+      },
+    ],
+  },
+  "/textlint/": {
+    useCases: [
+      "READMEや仕様書など、技術文書を公開前に見直したいとき。",
+      "ですます調とである調の混在を見つけたいとき。",
+      "長すぎる文や同じ助詞の繰り返しを減らしたいとき。",
+    ],
+    tips: [
+      "指摘は機械的な判定のため、文脈に合わない場合は無視するかルールを外す。",
+      "既定のルールは技術文書向けで厳しめ。ブログやメールでは感嘆符や弱い表現のルールを外すと使いやすい。",
+    ],
+    questions: [
+      {
+        question: "入力した文章は外部に送信される？",
+        answer:
+          "送信されない。校正エンジンと辞書をブラウザに読み込み、端末内で処理する。",
+      },
+      {
+        question: "すべての指摘を自動修正できる？",
+        answer:
+          "できない。半角カタカナや漢数字の表記など、修正内容が一意に決まる指摘だけが対象。",
+      },
+      {
+        question: "初回の表示に時間がかかるのはなぜ？",
+        answer:
+          "形態素解析用の約5MBの辞書を読み込むため。2回目以降はブラウザのキャッシュを利用できる。",
       },
     ],
   },

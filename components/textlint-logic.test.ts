@@ -1,10 +1,12 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import preset from "textlint-rule-preset-ja-technical-writing"
+import { ruleDocs } from "./textlint-rule-docs.ts"
 import { proofread } from "./textlint-logic.ts"
 import {
   applyFix,
+  defaultRules,
   issueExcerpt,
+  issueMessage,
   proofreadRules,
   type ProofreadOptions,
 } from "./textlint-rules.ts"
@@ -12,7 +14,7 @@ import {
 const options: ProofreadOptions = {
   format: "text",
   style: "auto",
-  disabledRules: [],
+  enabledRules: defaultRules,
 }
 
 const ruleIds = async (text: string, override = {}) =>
@@ -20,12 +22,30 @@ const ruleIds = async (text: string, override = {}) =>
     (issue) => issue.ruleId
   )
 
-test("proofreadRules covers every preset rule", () => {
-  assert.deepEqual(
-    Object.keys(proofreadRules).sort(),
-    Object.keys(preset.rules).sort()
-  )
+test("every rule has a document", () => {
+  assert.deepEqual(Object.keys(ruleDocs), Object.keys(proofreadRules))
 })
+
+// 解説ページの例が、実際の判定と食い違わないことを保証する
+for (const [ruleId, doc] of Object.entries(ruleDocs)) {
+  test(`document example: ${ruleId}`, async () => {
+    const run = (text: string) =>
+      proofread(text, {
+        ...options,
+        format: doc.format ?? "text",
+        enabledRules: [ruleId],
+      })
+    const { issues } = await run(doc.ng)
+    assert.ok(issues.length > 0, "ng should be reported")
+    assert.equal(
+      issues.some((issue) => issue.fix),
+      doc.fixable ?? false,
+      "fixable"
+    )
+    assert.match(issueMessage(issues[0]), /[ぁ-ん]/)
+    assert.deepEqual((await run(doc.ok)).issues, [])
+  })
+}
 
 test("proofread reports issues with position", async () => {
   const { issues } = await proofread(
@@ -47,7 +67,9 @@ test("proofread fixes", async () => {
 
 test("proofread options", async () => {
   assert.deepEqual(
-    await ruleIds("魚を食べれる。", { disabledRules: ["no-dropping-the-ra"] }),
+    await ruleIds("魚を食べれる。", {
+      enabledRules: defaultRules.filter((id) => id !== "no-dropping-the-ra"),
+    }),
     []
   )
 

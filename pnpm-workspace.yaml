@@ -2,3 +2,8 @@ allowBuilds:
   sharp: true
 minimumReleaseAgeExclude:
   - '@types/node@25.9.3'
+overrides:
+  # 旧版のkuromojinは辞書をブラウザ向けに解決できないため、全ルールで同じ版を使う
+  kuromojin: ^3.1.0
+  # プリセットが参照する版と二重にバンドルしない
+  textlint-rule-preset-jtf-style: ^3.1.1

@@ -19,9 +19,13 @@ import {
   ProofreadResult,
   ProofreadStyle,
   applyFix,
+  defaultRules,
   issueExcerpt,
   issueMessage,
   proofreadRules,
+  ruleCategories,
+  ruleHref,
+  rulesInCategory,
 } from "components/textlint-rules"
 
 const sampleText = `この機能を使うと、設定画面から一覧を見れるようになります。
@@ -140,10 +144,17 @@ const IssueTable: FC<{
                   {excerpt.after}
                 </td>
                 <td className="issueMessage">
-                  <strong>
-                    {proofreadRules[issue.ruleId] ?? issue.ruleId}
-                  </strong>
+                  <strong>{proofreadRules[issue.ruleId].label}</strong>
                   <p>{issueMessage(issue)}</p>
+                  {/* 入力中の文章を失わないよう、別タブで開く */}
+                  <a
+                    aria-label={`${proofreadRules[issue.ruleId].label}の解説`}
+                    href={ruleHref(issue.ruleId)}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    解説
+                  </a>
                 </td>
                 <td>
                   {issue.fix ? (
@@ -168,11 +179,11 @@ export const TextlintTool: FC = () => {
   const [text, setText] = useState(sampleText)
   const [format, setFormat] = useState<ProofreadFormat>("text")
   const [style, setStyle] = useState<ProofreadStyle>("auto")
-  const [disabledRules, setDisabledRules] = useState<string[]>([])
+  const [enabledRules, setEnabledRules] = useState(defaultRules)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const options = useMemo(
-    () => ({ format, style, disabledRules }),
-    [format, style, disabledRules]
+    () => ({ format, style, enabledRules }),
+    [format, style, enabledRules]
   )
   const { result, error, retry } = useProofread(text, options)
   const isEmpty = text.trim() === ""
@@ -182,17 +193,15 @@ export const TextlintTool: FC = () => {
     inputRef.current?.setSelectionRange(range[0], range[1])
   }
 
-  const toggleRule = (ruleId: string, enabled: boolean) =>
-    setDisabledRules(
-      enabled
-        ? disabledRules.filter((item) => item !== ruleId)
-        : [...disabledRules, ruleId]
-    )
+  const toggleRules = (ruleIds: string[], enabled: boolean) => {
+    const others = enabledRules.filter((item) => !ruleIds.includes(item))
+    setEnabledRules(enabled ? [...others, ...ruleIds] : others)
+  }
 
   return (
     <>
       <Panel
-        description="textlintの技術文書向けルールで日本語を校正。入力すると自動でチェックする。初回は約5MBの辞書を読み込む。"
+        description="textlintのルールで日本語を校正。入力すると自動でチェックする。初回は約5MBの辞書を読み込む。"
         title="文章校正"
       >
         <div className="toolbar">
@@ -218,20 +227,48 @@ export const TextlintTool: FC = () => {
         </div>
         <details className="ruleDetails">
           <summary>
-            ルール（{Object.keys(proofreadRules).length - disabledRules.length}/
-            {Object.keys(proofreadRules).length}件が有効）
+            ルール（{enabledRules.length}/{Object.keys(proofreadRules).length}
+            件が有効）
           </summary>
-          <fieldset className="checkGroup">
-            <legend>チェックする項目</legend>
-            {Object.entries(proofreadRules).map(([ruleId, label]) => (
-              <Checkbox
-                checked={!disabledRules.includes(ruleId)}
-                key={ruleId}
-                label={label}
-                onChange={(enabled) => toggleRule(ruleId, enabled)}
-              />
-            ))}
-          </fieldset>
+          <p className="muted">
+            スペース、JTFスタイル、AI文章などのルールは初期状態で無効。各ルールの内容は
+            <a href="/textlint/rules/" rel="noreferrer" target="_blank">
+              ルール一覧
+            </a>
+            で解説。
+          </p>
+          <div>
+            <ActionButton onClick={() => setEnabledRules(defaultRules)}>
+              初期状態に戻す
+            </ActionButton>
+          </div>
+          {ruleCategories.map((category) => {
+            const ruleIds = rulesInCategory(category.id)
+            const allEnabled = ruleIds.every((id) => enabledRules.includes(id))
+            return (
+              <fieldset className="checkGroup" key={category.id}>
+                <legend>
+                  {category.label}{" "}
+                  <button
+                    aria-label={`${category.label}のルールをすべて${allEnabled ? "解除" : "選択"}`}
+                    className="textButton"
+                    onClick={() => toggleRules(ruleIds, !allEnabled)}
+                    type="button"
+                  >
+                    {allEnabled ? "すべて解除" : "すべて選択"}
+                  </button>
+                </legend>
+                {ruleIds.map((ruleId) => (
+                  <Checkbox
+                    checked={enabledRules.includes(ruleId)}
+                    key={ruleId}
+                    label={proofreadRules[ruleId].label}
+                    onChange={(enabled) => toggleRules([ruleId], enabled)}
+                  />
+                ))}
+              </fieldset>
+            )
+          })}
         </details>
         <TextArea
           inputRef={inputRef}

@@ -1,0 +1,20 @@
+// ルールID（URLに使う） → textlint-rule-preset-jtf-styleでのルール名
+export const jtfRuleKeys: Record<string, string> = {
+  "jtf-heading-period": "1.1.2.見出し",
+  "jtf-list-style": "1.1.3.箇条書き",
+  "jtf-comma-period": "1.2.2.ピリオド(.)とカンマ(,)",
+  "jtf-joyo-kanji": "2.1.2.漢字",
+  "jtf-katakana-long-vowel": "2.1.6.カタカナの長音",
+  "jtf-fullwidth-numbers": "2.1.8.算用数字",
+  "jtf-hiragana-kanji": "2.2.1.ひらがなと漢字の使い分け",
+  "jtf-counter-ka": "2.2.3.一部の助数詞の表記",
+  "jtf-exclamation-mark": "4.2.1.感嘆符(！)",
+  "jtf-question-mark": "4.2.2.疑問符(？)",
+  "jtf-nakaguro": "4.2.4.中黒(・)",
+  "jtf-wave-dash": "4.2.5.波線(〜)",
+  "jtf-colon": "4.2.7.コロン(：)",
+  "jtf-semicolon": "4.2.8.セミコロン(;)",
+  "jtf-dash": "4.2.9.ダッシュ(-)",
+  "jtf-parentheses": "4.3.1.丸かっこ（）",
+  "jtf-brackets": "4.3.2.大かっこ［］",
+}

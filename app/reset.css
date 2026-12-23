@@ -1718,8 +1718,36 @@ input::placeholder {
   font-size: 0.8125rem;
 }
 
-.ruleDetails .checkGroup {
-  margin-top: 0.5rem;
+.ruleDetails > :not(summary) {
+  margin-top: 0.75rem;
+}
+
+.ruleExamples {
+  display: grid;
+  gap: 1rem;
+}
+
+.ruleExample {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.ruleExample h3 {
+  font-size: 0.875rem;
+}
+
+.ruleExample pre {
+  background: var(--added-bg);
+  border-radius: var(--radius-sm);
+  color: var(--added-fg);
+  overflow-wrap: anywhere;
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+}
+
+.ruleExampleNg pre {
+  background: var(--removed-bg);
+  color: var(--removed-fg);
 }
 
 .issuePosition {

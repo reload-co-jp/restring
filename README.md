@@ -31,9 +31,11 @@ https://restring.reload.co.jp
   - Unicode NFC正規化
   - 改行コード統一
 - `/textlint/` 文章校正
-  - textlintの技術文書向けルールで日本語を校正
+  - textlintの技術文書、スペース、JTFスタイル、AI文章などのルールで日本語を校正
   - テキスト、Markdown対応
   - 文体の指定、ルールの選択、自動修正
+- `/textlint/rules/` 文章校正のルール一覧
+  - `/textlint/rules/[id]/` でルールごとに理由、直し方、例文、設定方法を解説
 - `/invisible-character-viewer/` 不可視文字ビューア
   - Space、Tab、CR、LF、NBSP、Zero Width Spaceを可視化
 - `/line-ending-converter/` 改行コード変換
@@ -115,6 +117,8 @@ pnpm build
 - `components/tools.tsx` ツール本体
 - `components/tool-links.ts` 機能情報、使い方、仕組み
 - `components/tool-article.tsx` 説明表示
+- `components/textlint-rules.ts` 校正ルールの一覧と分類
+- `components/textlint-rule-docs.ts` 校正ルールの解説文と例文（例文はテストで判定と照合）
 - `components/tool-tabs.tsx` タブナビ
 - `components/seo.ts` SEO共通設定
 - `app/robots.ts` robots.txt
